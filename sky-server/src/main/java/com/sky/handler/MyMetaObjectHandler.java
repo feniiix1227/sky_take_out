@@ -9,7 +9,7 @@ import org.springframework.stereotype.Component;
 import java.time.LocalDateTime;
 
 /**
- * 公共字段自动填充
+ * 公共字段自动填充，由Spring容器管理
  */
 @Component
 @Slf4j

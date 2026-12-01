@@ -102,4 +102,44 @@ public class EmployeeController {
         return Result.success(pageResult);
     }
 
+    /**
+     * 使用或者禁用账号
+     * @param status
+     * @param id
+     * @return
+     */
+    @PostMapping("/status/{status}")
+    @ApiOperation("启用禁用员工账号")
+    public Result startOrStop(@PathVariable Integer status, @RequestParam Long id) {
+
+        log.info("启用或者禁用员工账号，状态为：{}，员工id为：{}", status, id);
+
+        Employee employee = Employee.builder().status(status).id(id).build();
+
+        employeeService.startOrStop(employee);
+
+        return Result.success();
+    }
+
+    /**
+     * 根据id查询员工信息
+     * @param id
+     * @return
+     */
+    @GetMapping("/{id}")
+    @ApiOperation("根据id查询员工信息")
+    public Result<Employee> getById(@PathVariable Long id) {
+        Employee employee = employeeService.getById(id);
+        employee.setPassword("****");
+        return Result.success(employee);
+    }
+
+    @PutMapping
+    @ApiOperation("编辑员工信息")
+    public Result update(@RequestBody EmployeeDTO employeeDTO) {
+        log.info("编辑员工信息：{}", employeeDTO);
+        employeeService.update(employeeDTO);
+        return Result.success();
+    }
+
 }

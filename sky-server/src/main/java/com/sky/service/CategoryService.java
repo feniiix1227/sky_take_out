@@ -19,31 +19,31 @@ public interface CategoryService {
      * @param categoryPageQueryDTO
      * @return
      */
-    PageResult pageQuery(CategoryPageQueryDTO categoryPageQueryDTO);
-
-    /**
-     * 根据id删除分类
-     * @param id
-     */
-    void deleteById(Long id);
-
-    /**
-     * 修改分类
-     * @param categoryDTO
-     */
-    void update(CategoryDTO categoryDTO);
-
-    /**
-     * 启用、禁用分类
-     * @param status
-     * @param id
-     */
-    void startOrStop(Integer status, Long id);
-
-    /**
-     * 根据类型查询分类
-     * @param type
-     * @return
-     */
-    List<Category> list(Integer type);
+//    PageResult pageQuery(CategoryPageQueryDTO categoryPageQueryDTO);
+//
+//    /**
+//     * 根据id删除分类
+//     * @param id
+//     */
+//    void deleteById(Long id);
+//
+//    /**
+//     * 修改分类
+//     * @param categoryDTO
+//     */
+//    void update(CategoryDTO categoryDTO);
+//
+//    /**
+//     * 启用、禁用分类
+//     * @param status
+//     * @param id
+//     */
+//    void startOrStop(Integer status, Long id);
+//
+//    /**
+//     * 根据类型查询分类
+//     * @param type
+//     * @return
+//     */
+//    List<Category> list(Integer type);
 }

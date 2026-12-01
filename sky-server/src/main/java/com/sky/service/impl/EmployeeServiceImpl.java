@@ -102,5 +102,21 @@ public class EmployeeServiceImpl implements EmployeeService {
         return new PageResult(result.getTotal(), result.getRecords());
     }
 
+    @Override
+    public void startOrStop(Employee employee) {
+        employeeMapper.updateById(employee);
+    }
+
+    @Override
+    public Employee getById(Long id) {
+        return employeeMapper.selectById(id);
+    }
+
+    @Override
+    public void update(EmployeeDTO employeeDTO) {
+        Employee employee = new Employee();
+        BeanUtils.copyProperties(employeeDTO, employee);
+        employeeMapper.updateById(employee);
+    }
 
 }
